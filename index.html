@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tikinho Supermercado</title>
+<meta name="description" content="Tikinho Supermercado — Supermercado — em Novo Parque Sao Vicente, Birigui — nota 4,6">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23f8f2e6%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2256%25%22%20text-anchor%3D%22middle%22%20font-family%3D%22serif%22%20font-size%3D%2234%22%20fill%3D%22%23173f2d%22%3ETS%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{ --bg:#f8f2e6; --fg:#173f2d; --muted:#5d7565; --line:#dcd0b6; --green:#1d6b3f; --tomato:#c64730; --display:'Bricolage Grotesque', 'Inter', sans-serif; --body:'DM Sans', system-ui, sans-serif; }
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+header{padding:32px 0;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
+header .brand{font-family:var(--display);font-size:1.7rem;color:var(--green);font-weight:700}
+nav a{color:var(--fg);text-decoration:none;margin-left:18px;font-weight:600;font-size:.95rem}
+.hero{padding:64px 0;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+@media (max-width:860px){.hero{grid-template-columns:1fr;padding:32px 0}}
+.eyebrow{display:inline-block;color:var(--tomato);font-family:var(--display);font-weight:700;font-size:.85rem;letter-spacing:.05em;text-transform:uppercase;margin-bottom:18px;background:rgba(198,71,48,.1);padding:4px 12px;border-radius:999px}
+h1{font-family:var(--display);font-size:clamp(2.4rem,5vw,4rem);line-height:1.05;margin:0 0 22px;color:var(--green);font-weight:700;letter-spacing:-.02em}
+.name-long{font-size:clamp(2rem,4vw,3rem)}
+.intro{font-size:1.1rem;color:var(--muted);max-width:48ch;margin:0 0 26px}
+.btn{display:inline-block;padding:14px 26px;background:var(--green);color:#fff;border-radius:14px;text-decoration:none;font-weight:700;border:none;cursor:pointer;font-size:.95rem}
+.btn.outline{background:transparent;border:1px solid var(--green);color:var(--green)}
+.shelf{background:var(--green);color:#fff;padding:18px 24px;border-radius:14px;font-family:var(--display);font-weight:700;font-size:1rem;letter-spacing:.05em;text-transform:uppercase;display:inline-block;margin-bottom:14px}
+.proof{margin-top:18px;color:var(--tomato);font-family:var(--display);font-weight:700;font-size:1rem}
+.proof strong{color:var(--green);font-weight:700}
+.hero-photo,.hero-fallback{margin-top:24px;aspect-ratio:16/10;background:var(--line);overflow:hidden;border-radius:14px}
+.hero-fallback{display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:5rem;color:var(--green)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;display:block}
+section{padding:72px 0;border-top:1px solid var(--line)}
+section h2{font-family:var(--display);font-size:2.4rem;margin:0 0 28px;color:var(--green);font-weight:700;letter-spacing:-.01em}
+.services{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.services li{padding:24px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.services li strong{display:block;font-family:var(--display);font-size:1.3rem;margin-bottom:6px;color:var(--green);font-weight:700}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.steps li{padding:24px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.steps li .num{display:inline-block;background:var(--tomato);color:#fff;width:36px;height:36px;border-radius:50%;text-align:center;line-height:36px;font-family:var(--display);font-weight:700;margin-bottom:10px}
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.review{padding:24px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.review-head{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.avatar{width:42px;height:42px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:var(--display)}
+.review-head strong{display:block}
+.review-head .when,.review-head .rating{display:block;color:var(--muted);font-size:.85rem}
+.review blockquote{margin:0;white-space:pre-line}
+.hours{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.hours tr{border-bottom:1px solid var(--line)}
+.hours th,.hours td{text-align:left;padding:14px 16px;font-weight:400}
+.hours tr.is-today th{color:var(--green);font-weight:700}
+.hours tr.is-closed{color:var(--muted)}
+.chips{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{padding:6px 14px;background:#fff;border:1px solid var(--line);border-radius:999px;font-size:.9rem}
+.faq-item{padding:16px 0;border-bottom:1px solid var(--line)}
+.faq-item summary{cursor:pointer;font-weight:700;font-size:1.05rem;color:var(--green)}
+.faq-item p{margin:12px 0 0;color:var(--muted)}
+.cta{padding:96px 0;text-align:center;background:var(--green);color:#fff;border-top:none}
+.cta h2{font-family:var(--display);color:#fff;font-weight:700}
+.cta .btn{background:var(--tomato);color:#fff}
+footer{padding:40px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+</style>
+
+<style id="gm-extra-style">
+:root {
+  --g-bg: #f8f2e6;
+  --g-ink: #173f2d;
+  --g-muted: color-mix(in srgb, #173f2d 50%, #f8f2e6);
+  --g-line: color-mix(in srgb, #173f2d 12%, #f8f2e6);
+  --g-card: color-mix(in srgb, #f8f2e6 70%, #173f2d 4%);
+  --sans: 'Bricolage Grotesque', 'DM Sans', system-ui, sans-serif;
+  --serif: 'Bricolage Grotesque', Georgia, serif;
+}
+.gmx { font-family: var(--sans); width: min(1180px, calc(100% - 80px)); margin: 64px auto; }
+img { max-width: 100%; }
+.hero > * { min-width: 0; }
+@media (max-width: 860px) { .gmx { width: calc(100% - 48px); } }
+@media (max-width: 600px) { .gmx { width: calc(100% - 32px); } }
+.gmx h2 { font-family: var(--serif); font-size: 2rem; margin: 0 0 8px; color: var(--g-ink); }
+.gmx .kicker { text-transform: uppercase; letter-spacing: .12em; font-size: 12px; color: var(--g-muted); margin-bottom: 6px; }
+.gmx .lead { color: var(--g-muted); margin: 0 0 24px; max-width: 64ch; }
+.gmx-gallery .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+@media (max-width: 600px) { .gmx-gallery .grid { grid-template-columns: 1fr; } }
+.gmx-shot { margin: 0; background: var(--g-card); border: 1px solid var(--g-line); border-radius: 14px; overflow: hidden; }
+.gmx-shot:first-child { grid-column: span 2; }
+@media (max-width: 600px) { .gmx-shot:first-child { grid-column: auto; } }
+.gmx-shot img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+.gmx-shot:hover img { transform: scale(1.035); }
+.gmx-shot figcaption { padding: 8px 12px; font-size: 13px; color: var(--g-muted); }
+.gmx-data .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 760px) { .gmx-data .cards { grid-template-columns: 1fr; } }
+.gmx-card { padding: 16px; border: 1px solid var(--g-line); border-radius: 14px; background: var(--g-card); min-width: 0; overflow-wrap: anywhere; }
+.gmx-card-wide { grid-column: span 2; }
+@media (max-width: 760px) { .gmx-card-wide { grid-column: auto; } }
+.gmx-card h3 { font-family: var(--serif); margin: 0 0 10px; font-size: 1.1rem; }
+.gmx-card p, .gmx-card li { font-size: 14px; color: var(--g-ink); }
+.gmx-card ul { padding-left: 18px; margin: 6px 0; }
+.gmx-rating { display: flex; align-items: baseline; gap: 8px; font-family: var(--serif); }
+.gmx-rating .num { font-size: 2.4rem; font-weight: 700; }
+.gmx-rating .stars { color: var(--g-muted); }
+.gmx-bars { display: grid; grid-template-columns: 60px 1fr 40px; align-items: center; gap: 8px; margin-top: 6px; font-size: 13px; }
+.gmx-bars .bar { height: 8px; background: var(--g-line); border-radius: 4px; overflow: hidden; }
+.gmx-bars .bar > i { display: block; height: 100%; background: var(--g-ink); }
+.gmx-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; list-style: none; }
+.gmx-chips li { padding: 4px 10px; border: 1px solid var(--g-line); border-radius: 999px; font-size: 12px; }
+.gmx-attrib { margin-top: 18px; font-size: 12px; color: var(--g-muted); }
+.gmx-more { margin-top: 18px; border: 1px solid var(--g-line); border-radius: 14px; padding: 14px 18px; background: var(--g-card); }
+.gmx-more summary { cursor: pointer; color: var(--g-ink); font-size: 14px; }
+.gmx-more .grid { margin-top: 14px; }
+details.gmx-technical { font-size: 12px; color: var(--g-muted); }
+details.gmx-technical summary { cursor: pointer; padding: 8px 0; }
+.gmx-btns a { display: inline-block; margin-right: 8px; margin-top: 6px; padding: 6px 10px; border: 1px solid var(--g-line); border-radius: 999px; text-decoration: none; color: var(--g-ink); font-size: 12px; }
+@media (max-width: 640px) {
+  header { flex-wrap: wrap; align-items: flex-start; gap: 8px 16px; }
+  header nav { width: 100%; display: flex; flex-wrap: wrap; gap: 6px 16px; }
+  header nav a { margin-left: 0; }
+}
+</style></head>
+<body>
+<div class="wrap">
+<header><div class="brand">Tikinho Supermercado</div><nav><a href="#sobre">Sobre</a><a href="#prateleira">Prateleira</a><a href="#avaliacoes">Avaliacoes</a><a href="#faq">FAQ</a></nav></header>
+
+<section class="hero">
+  <div>
+    <span class="eyebrow">Supermercado · Novo Parque Sao Vicente, Birigui</span>
+    <h1 class="">Tikinho Supermercado: o mercado do bairro, com calma</h1>
+    <p class="intro">Em Novo Parque Sao Vicente, Birigui, hortifruti, mercearia e atendimento de quem te conhece pelo nome.</p>
+    <div class="shelf">Prateleira do dia</div>
+    <a href="#contato" class="btn">Ver ofertas</a>
+    <p class="proof"><strong>4,6</strong> com 295 avaliacoes no Google</p>
+    <div style="margin-top:24px"><img class="hero-photo" src="assets/foto-1.jpg" alt="Tikinho Supermercado" loading="eager" decoding="async"></div>
+  </div>
+</section>
+
+<section id="sobre"><h2>Sobre</h2><p class="intro">Em Novo Parque Sao Vicente, Birigui, hortifruti, mercearia e atendimento de quem te conhece pelo nome.</p></section>
+
+<section id="prateleira"><h2>Prateleira</h2><ul class="services"><li><strong>Hortifruti</strong><span>Verduras, legumes e frutas do dia.</span></li><li><strong>Mercearia</strong><span>Itens basicos e marcas conhecidas.</span></li><li><strong>Entrega</strong><span>Para o endereco, com agendamento.</span></li></ul></section>
+
+<section id="passos"><h2>Como funciona</h2><ol class="steps"><li><span class="num">1</span><div class="step-body"><strong>Lista</strong><div>Por WhatsApp ou na loja.</div></div></li><li><span class="num">2</span><div class="step-body"><strong>Separacao</strong><div>Itens conferidos.</div></div></li><li><span class="num">3</span><div class="step-body"><strong>Entrega</strong><div>No horario combinado.</div></div></li></ol></section>
+
+<section id="avaliacoes"><h2>O que dizem os clientes</h2><div class="reviews"><figure class="review">
+      <div class="review-head"><span class="avatar">DE</span><div><strong>DMG Equipamentos Agrícolas</strong><span class="when">um mês atrás</span><span class="rating" aria-label="1 estrelas">★☆☆☆☆</span></div></div>
+      <blockquote>Ponto positivo, é que o ambiente é limpo, mais o preço muito, muito alto evito ir pelo preço, mais a qualidade é boa e o atendimento também é fraco</blockquote>
+    </figure><figure class="review">
+      <div class="review-head"><span class="avatar">CF</span><div><strong>canal Fabio Gomes Oliver bim</strong><span class="when">8 meses atrás</span><span class="rating" aria-label="5 estrelas">★★★★★</span></div></div>
+      <blockquote>Top demais recomendo venha conferir e conhecer estacionamento 🅿️ gratuito vários produtos açougue padaria e muito mais pra vc bora lá pro tikinho supermercado 🫶🫶 …</blockquote>
+    </figure><figure class="review">
+      <div class="review-head"><span class="avatar">AG</span><div><strong>Aguinaldo Girotto</strong><span class="when">9 meses atrás</span><span class="rating" aria-label="5 estrelas">★★★★★</span></div></div>
+      <blockquote>Após a ampliação do mercado ficou bem espaçoso e a carne e sempre fresquinha a compra de Frigorífico 2 a 3 x por semana</blockquote>
+    </figure><figure class="review">
+      <div class="review-head"><span class="avatar">EE</span><div><strong>Energizer Elétrica</strong><span class="when">um ano atrás</span><span class="rating" aria-label="3 estrelas">★★★☆☆</span></div></div>
+      <blockquote>Bom atendimento, mas a senhora que corta os frios .. poderia melhorar o corte.  Ou trocar a máquina , já que ela disse que não consegue cortar mais fino os frios.</blockquote>
+    </figure><figure class="review">
+      <div class="review-head"><span class="avatar">TG</span><div><strong>Thiago Gomes Mendonça</strong><span class="when">um mês atrás</span><span class="rating" aria-label="5 estrelas">★★★★★</span></div></div>
+      <blockquote>Qualidade e bom atendimento</blockquote>
+    </figure></div></section>
+
+<section id="horarios"><h2>Horarios</h2><table class="hours">
+    <tbody><tr class=" "><th>Segunda</th><td>07:30–19:00</td></tr><tr class=" is-closed"><th>Terca</th><td>Fechado</td></tr><tr class=" "><th>Quarta</th><td>07:30–19:00</td></tr><tr class="is-today "><th>Quinta <em>hoje</em></th><td>07:30–19:00</td></tr><tr class=" "><th>Sexta</th><td>07:30–19:00</td></tr><tr class=" is-closed"><th>Sabado</th><td>Fechado</td></tr><tr class=" "><th>Domingo</th><td>07:30–12:00</td></tr></tbody>
+  </table></section>
+
+<section id="comodidades"><h2>Comodidades</h2><ul class="chips"><li>Banheiro com acessibilidade para pessoas em cadeira de rodas</li><li>Entrada com acessibilidade para pessoas em cadeira de rodas</li><li>Estacionamento com acessibilidade para pessoas em cadeira de rodas</li></ul></section>
+
+<section id="faq"><h2>Perguntas frequentes</h2><details class="faq-item"><summary>Entrega no mesmo dia?</summary><p>Conforme a regiao.</p></details><details class="faq-item"><summary>Aceita vale-refeicao?</summary><p>Consulte os meios aceitos.</p></details></section>
+
+<main></main>
+
+    <section class="gmx gmx-gallery" id="fotos">
+      <div class="kicker">Google Maps · 4 fotos</div>
+      <h2>Fotos publicas do Tikinho Supermercado no Google Maps</h2>
+      <p class="lead">Capa, fotos do perfil e fotos anexadas as avaliacoes, como estao no Google.</p>
+      <details class="gmx-more"><summary>Ver as 4 fotos publicas</summary><div class="grid">
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/grass-cs/AL4_8WhYkKuacQP0xRM_hzzzSbmb9o6LY1nR920apVp71_Yj1iKG-_H2Dr9apsR2ubBSDQqpdPcm0afg3ejqxUas3ncgFFTihHELbz4s5bOn9zfhbBgidQ3csDWn2Y1xCd48ExjuIAsNskwHXko=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-1.jpg" alt="Tikinho Supermercado — Foto publica (destaque)" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto principal do Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/a-/ALV-UjWc2tt0RFD6BeJsFniwjo309JI9xaEme0ErqLofRBhFt9WN_hxkXQ=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-2.jpg" alt="Tikinho Supermercado — Foto de canal Fabio Gomes Oliver bim no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de canal Fabio Gomes Oliver bim no Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/a-/ALV-UjUlt-MNOGA7jSaqbk2NuWCOGeYOEfpqemfZDyQFk6psylolnwrJ-Q=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-3.png" alt="Tikinho Supermercado — Foto de DMG Equipamentos Agrícolas no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de DMG Equipamentos Agrícolas no Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/a-/ALV-UjXNvRpL8AXoxC949sT36o_O0ptKqMHGXbwJZu3KilzWmapk9IvcoA=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-4.jpg" alt="Tikinho Supermercado — Foto de Aguinaldo Girotto no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de Aguinaldo Girotto no Google Maps</figcaption>
+          </figure></div></details>
+      <p class="gmx-attrib">Atribuicao: fotos publicas do Google Maps. Clique para abrir em tamanho maior.</p>
+    </section>
+    <section class="gmx gmx-data" id="ficha-google">
+      <div class="kicker">Ficha publica do Google Maps</div>
+      <h2>Informacoes verificadas no Google</h2>
+      <p class="lead">O que o Google mostra quando alguem pesquisa por este negocio. A ficha e parte do site.</p>
+      <div class="cards">
+      <div class="gmx-card gmx-card-wide">
+        <h3>Localizacao</h3>
+        <p>R. Santos Dumont, 1896, Novo Parque Sao Vicente, Birigui - São Paulo, 16200-095</p>
+        <p><strong>Plus Code:</strong> MMR6+86 Novo Parque Sao Vicente, Birigui - SP</p>
+        <p><strong>Coordenadas:</strong> -21.3091667, -50.3394444</p>
+        <div class="gmx-btns">
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=-21.3091667,-50.3394444" target="_blank" rel="noopener">Tracar rota</a>
+          <a href="https://www.google.com/maps/place/Tikinho+Supermercado/@-21.29085,-50.34144,13z/data=!4m6!3m5!1s0x949614b7a1784a37:0x6bfc2a84ead08643!8m2!3d-21.3091667!4d-50.3394444!16s%2Fg%2F1pv2f212k?hl=pt&amp;entry=ttu&amp;g_ep=EgoyMDI2MTIxNS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">Abrir no Google Maps</a>
+          
+        </div>
+      </div>
+      <div class="gmx-card">
+        <h3>Contato</h3>
+        <p><strong>Telefone:</strong> <a href="tel:18998259042">(18) 99825-9042</a></p>
+        <p><strong>WhatsApp:</strong> <a href="https://wa.me/5518998259042" target="_blank" rel="noopener">(18) 99825-9042</a></p>
+        
+        <p><strong>Site:</strong> <a href="https://linktr.ee/tikinhosupermercado?fbclid=PAZXh0bgNhZW0CMTEAAabyKCK-B-O3kSmsn9q-sphfYaktTRemKn7Pl5Dse6P_pjkCXzoeKxWlzcs_aem_RKHvtUvo8jRYwRl6uu4X1A" target="_blank" rel="noopener">https://linktr.ee/tikinhosupermercado?fbclid=PAZXh0bgNhZW0CMTEAAabyKCK-B-O3kSmsn9q-sphfYaktTRemKn7Pl5Dse6P_pjkCXzoeKxWlzcs_aem_RKHvtUvo8jRYwRl6uu4X1A</a></p>
+      </div>
+      <div class="gmx-card">
+        <h3>Categorias no Google</h3>
+        <ul><li>Supermercado</li><li>Padaria</li><li>Açougue</li><li>Mercado de frutas e vegetais</li><li>Loja de frios</li><li>Loja de bebidas</li></ul>
+      </div>
+      <div class="gmx-card gmx-card-wide">
+        <h3>Horarios da semana</h3>
+        <table style="width:100%;border-collapse:collapse">
+          <tbody><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Segunda</th><td style="padding:6px 8px;color:var(--g-ink)">07:30–19:00</td></tr><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Terca</th><td style="padding:6px 8px;color:var(--g-muted)">Fechado</td></tr><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Quarta</th><td style="padding:6px 8px;color:var(--g-ink)">07:30–19:00</td></tr><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Quinta (hoje)</th><td style="padding:6px 8px;color:var(--g-ink)">07:30–19:00</td></tr><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Sexta</th><td style="padding:6px 8px;color:var(--g-ink)">07:30–19:00</td></tr><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Sabado</th><td style="padding:6px 8px;color:var(--g-muted)">Fechado</td></tr><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Domingo</th><td style="padding:6px 8px;color:var(--g-ink)">07:30–12:00</td></tr></tbody>
+        </table>
+      </div>
+      <div class="gmx-card">
+        <h3>Reputacao no Google</h3>
+        <div class="gmx-rating"><span class="num">4,6</span><span class="stars">★★★★★</span></div>
+        <p>295 avaliacoes</p>
+        
+          <div class="gmx-bars"><span>5★</span><span class="bar"><i style="width:76%"></i></span><span style="text-align:right;color:var(--g-muted)">76%</span></div>
+        
+          <div class="gmx-bars"><span>4★</span><span class="bar"><i style="width:16%"></i></span><span style="text-align:right;color:var(--g-muted)">16%</span></div>
+        
+          <div class="gmx-bars"><span>3★</span><span class="bar"><i style="width:6%"></i></span><span style="text-align:right;color:var(--g-muted)">6%</span></div>
+        
+          <div class="gmx-bars"><span>2★</span><span class="bar"><i style="width:1%"></i></span><span style="text-align:right;color:var(--g-muted)">1%</span></div>
+        
+          <div class="gmx-bars"><span>1★</span><span class="bar"><i style="width:1%"></i></span><span style="text-align:right;color:var(--g-muted)">1%</span></div>
+        
+        <p><a href="https://www.google.com/maps/place/Tikinho+Supermercado/@-21.29085,-50.34144,13z/data=!4m6!3m5!1s0x949614b7a1784a37:0x6bfc2a84ead08643!8m2!3d-21.3091667!4d-50.3394444!16s%2Fg%2F1pv2f212k?hl=pt&amp;entry=ttu&amp;g_ep=EgoyMDI2MTIxNS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">Ler todas as avaliacoes</a></p>
+      </div>
+      <div class="gmx-card">
+        <h3>Comodidades e servicos</h3>
+        <ul class="gmx-chips"><li>Banheiro com acessibilidade para pessoas em cadeira de rodas</li><li>Entrada com acessibilidade para pessoas em cadeira de rodas</li><li>Estacionamento com acessibilidade para pessoas em cadeira de rodas</li></ul>
+      </div>
+    <div class="gmx-card gmx-card-wide">
+      <details class="gmx-technical">
+        <summary>Dados tecnicos do perfil</summary>
+        <p><strong>Place ID:</strong> ChIJN0p4obcUlpQRQ4bQ6oQq_Gs<br><strong>CID:</strong> 7781141006552958531<br><strong>Data ID:</strong> 0x949614b7a1784a37:0x6bfc2a84ead08643<br><strong>Fuso:</strong> America/Sao_Paulo<br><strong>Proprietario:</strong> Tikinho Supermercado (proprietário)</p>
+      </details>
+    </div></div>
+      <p class="gmx-attrib">Fonte: perfil publico no Google Maps, consultado em 17/12/2026.</p>
+    </section><section class="cta" id="contato"><h2>Ver ofertas</h2><a href="https://wa.me/5518998259042" class="btn">Ver ofertas</a></section>
+<footer><div>© 2026 Tikinho Supermercado — Novo Parque Sao Vicente, Birigui</div><div><a href="https://www.google.com/maps/place/Tikinho+Supermercado/@-21.29085,-50.34144,13z/data=!4m6!3m5!1s0x949614b7a1784a37:0x6bfc2a84ead08643!8m2!3d-21.3091667!4d-50.3394444!16s%2Fg%2F1pv2f212k?hl=pt&amp;entry=ttu&amp;g_ep=EgoyMDI2MTIxNS4wIKXMDSoASAFQAw%3D%3D" style="color:inherit">Ver no Google Maps</a></div></footer>
+</div>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Tikinho Supermercado","telephone":"(18) 99825-9042","address":{"@type":"PostalAddress","streetAddress":"R. Santos Dumont, 1896","addressLocality":"Birigui","addressRegion":"São Paulo","postalCode":"16200-095","addressCountry":"BR"},"aggregateRating":{"@type":"AggregateRating","ratingValue":4.6,"reviewCount":295},"image":["assets/foto-1.jpg","assets/foto-2.jpg","assets/foto-3.png","assets/foto-4.jpg"],"geo":{"@type":"GeoCoordinates","latitude":-21.3091667,"longitude":-50.3394444},"sameAs":["https://www.google.com/maps/place/Tikinho+Supermercado/@-21.29085,-50.34144,13z/data=!4m6!3m5!1s0x949614b7a1784a37:0x6bfc2a84ead08643!8m2!3d-21.3091667!4d-50.3394444!16s%2Fg%2F1pv2f212k?hl=pt&entry=ttu&g_ep=EgoyMDI2MTIxNS4wIKXMDSoASAFQAw%3D%3D","https://linktr.ee/tikinhosupermercado?fbclid=PAZXh0bgNhZW0CMTEAAabyKCK-B-O3kSmsn9q-sphfYaktTRemKn7Pl5Dse6P_pjkCXzoeKxWlzcs_aem_RKHvtUvo8jRYwRl6uu4X1A"],"hasMap":"https://www.google.com/maps/place/Tikinho+Supermercado/@-21.29085,-50.34144,13z/data=!4m6!3m5!1s0x949614b7a1784a37:0x6bfc2a84ead08643!8m2!3d-21.3091667!4d-50.3394444!16s%2Fg%2F1pv2f212k?hl=pt&entry=ttu&g_ep=EgoyMDI2MTIxNS4wIKXMDSoASAFQAw%3D%3D","identifier":"ChIJN0p4obcUlpQRQ4bQ6oQq_Gs / 7781141006552958531 / 0x949614b7a1784a37:0x6bfc2a84ead08643","knowsAbout":["Supermercado","Padaria","Açougue","Mercado de frutas e vegetais","Loja de frios","Loja de bebidas"],"amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Acessibilidade: Banheiro com acessibilidade para pessoas em cadeira de rodas","value":true},{"@type":"LocationFeatureSpecification","name":"Acessibilidade: Entrada com acessibilidade para pessoas em cadeira de rodas","value":true},{"@type":"LocationFeatureSpecification","name":"Acessibilidade: Estacionamento com acessibilidade para pessoas em cadeira de rodas","value":true}],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Monday","opens":"07:30","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"07:30","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"07:30","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"07:30","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"07:30","closes":"12:00"}],"review":[{"@type":"Review","author":{"@type":"Person","name":"DMG Equipamentos Agrícolas"},"reviewRating":{"@type":"Rating","ratingValue":1},"reviewBody":"Ponto positivo, é que o ambiente é limpo, mais o preço muito, muito alto evito ir pelo preço, mais a qualidade é boa e o atendimento também é fraco","datePublished":"2026-10-25T16:33:31.63544Z"},{"@type":"Review","author":{"@type":"Person","name":"canal Fabio Gomes Oliver bim"},"reviewRating":{"@type":"Rating","ratingValue":5},"reviewBody":"Top demais recomendo venha conferir e conhecer estacionamento 🅿️ gratuito vários produtos açougue padaria e muito mais pra vc bora lá pro tikinho supermercado 🫶🫶 …","datePublished":"2026-03-21T10:17:06.417967Z"},{"@type":"Review","author":{"@type":"Person","name":"Aguinaldo Girotto"},"reviewRating":{"@type":"Rating","ratingValue":5},"reviewBody":"Após a ampliação do mercado ficou bem espaçoso e a carne e sempre fresquinha a compra de Frigorífico 2 a 3 x por semana","datePublished":"2026-02-20T19:18:52.775766Z"},{"@type":"Review","author":{"@type":"Person","name":"Energizer Elétrica"},"reviewRating":{"@type":"Rating","ratingValue":3},"reviewBody":"Bom atendimento, mas a senhora que corta os frios .. poderia melhorar o corte.  Ou trocar a máquina , já que ela disse que não consegue cortar mais fino os frios.","datePublished":"2025-09-14T15:02:03.391313Z"},{"@type":"Review","author":{"@type":"Person","name":"Thiago Gomes Mendonça"},"reviewRating":{"@type":"Rating","ratingValue":5},"reviewBody":"Qualidade e bom atendimento","datePublished":"2026-11-11T00:50:41.341634Z"}]}</script>
+</body>
+</html>
